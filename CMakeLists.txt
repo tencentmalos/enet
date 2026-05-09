@@ -88,6 +88,9 @@ add_library(enet STATIC
     ${INCLUDE_FILES}
     ${SOURCE_FILES}
 )
+if(DEFINED CITRA_USE_UNITY_BUILD AND CITRA_USE_UNITY_BUILD)
+    set_target_properties(enet PROPERTIES UNITY_BUILD ON)
+endif()
 
 if (MINGW)
     target_link_libraries(enet winmm ws2_32)
